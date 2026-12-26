@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Junzhuo (Mandy) Lu — NYU Shanghai</title>
+<meta name="description" content="Junzhuo Lu studies computer science and physics at NYU Shanghai. Her research explores machine learning and numerical methods for electronic structure calculations.">
+<style>
+:root{--paper:#fff;--ink:#121212;--grey:#585858;--rule:#dcdcdc;--gap:clamp(10px,1.55vw,22px);color-scheme:light}
+*{box-sizing:border-box}
+html{background:#efefef;scroll-padding-top:24px}
+body{max-width:1260px;margin:clamp(12px,3.5vw,65px) auto;background:var(--paper);width:93%;color:var(--ink);padding:clamp(20px,2.9vw,43px);font:400 17px/1.42 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+a,button{color:inherit}
+a{text-decoration-color:#aaa;text-underline-offset:3px}
+a:hover,button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+button,input{font:inherit}
+button{cursor:pointer;padding:0;border:none;background:none}
+:focus-visible{outline:2px solid #111;outline-offset:4px}
+[hidden]{display:none!important}
+.micro,nav,figcaption,.date,footer,summary,.editbar,dialog label,dialog button{font:500 11px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);align-items:start}
+.left{grid-column:1/4}.right{grid-column:4/-1}
+nav a,footer a,.big a{text-decoration:none}
+nav .mark{grid-column:1/3;font-weight:650}
+nav .mark span{margin-left:9px;font-weight:500;letter-spacing:.13em}
+nav .links{grid-column:4/6;display:flex;gap:16px;flex-wrap:wrap}
+nav .external{grid-column:6/-1;text-align:right}
+.hero{padding:clamp(65px,8vw,120px) 0 clamp(48px,6vw,84px);align-items:center}
+.portrait{grid-column:1/3;width:86%;max-width:282px;justify-self:start}
+.frame{position:relative;width:100%;aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(139deg,#f3f3f3,#e5e5e5);overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#choose{position:absolute;inset:0;width:100%;height:100%;display:grid;place-content:center;gap:14px;justify-items:center}
+#choose:focus-visible{outline-offset:-4px}
+#choose svg{width:32px;height:32px}
+#choose:hover{background:#00000006}
+#choose.filled{color:white;opacity:0;background:#0006}
+#choose.filled:hover,#choose.filled:focus-visible{opacity:1}
+.portrait figcaption{display:flex;justify-content:space-between;gap:6px;margin-top:8px}
+.portrait figcaption span:last-child{color:var(--grey)}
+h1,.big{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-size:min(7.95vw,108px);line-height:.87;letter-spacing:-.077em;margin-left:-.055em}
+h1 span,.big a{display:block}
+h1 span:nth-child(2){color:#787878}
+.affiliation{margin-top:26px;font-size:clamp(14px,1.32vw,19px);line-height:1.27;letter-spacing:-.035em}
+.affiliation a{text-decoration:none}
+.about{padding-bottom:clamp(50px,7vw,100px)}
+.about p{max-width:33em;font-size:clamp(17px,1.56vw,22px);line-height:1.34;letter-spacing:-.03em;text-wrap:pretty}
+.about p+p{margin-top:.82em}
+h2.micro{font-weight:550;margin-top:4px}
+.work{padding-top:clamp(70px,9vw,130px)}
+.workhead{align-items:baseline;margin-bottom:25px}
+.workhead p{font-size:clamp(31px,4.3vw,64px);line-height:1;letter-spacing:-.066em;font-weight:550}
+article{border-top:1px solid var(--rule);padding:26px 0 32px}
+article .num{grid-column:1;color:var(--grey)}
+article .date{grid-column:2/4;line-height:1.55}
+.date span,.credit{display:block;color:var(--grey)}
+h3{font-size:clamp(24px,2.25vw,34px);line-height:1.05;font-weight:500;letter-spacing:-.046em;text-wrap:balance}
+article p{font-size:clamp(16px,1.22vw,18px);line-height:1.45;letter-spacing:-.018em;margin-top:13px;max-width:36em;text-wrap:pretty;color:#3b3b3b}
+.credit,summary{margin-top:15px}
+summary{width:fit-content;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'＋ ';font-weight:600}
+details[open] summary:before{content:'− '}
+details p{border-left:1px solid #aaa;padding-left:16px;font-size:15px}
+#contact{padding:clamp(62px,8vw,110px) 0;border-top:1px solid var(--rule)}
+.big{font-size:min(6.6vw,87px);line-height:1}
+.big a{width:fit-content}
+.big a:hover{color:#666;text-decoration:none}
+footer{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:850px){
+  nav .links{grid-column:3/6;justify-content:center}
+  .portrait{width:100%}.portrait figcaption span:last-child{display:none}
+  .date{font-size:10px}
+}
+@media(max-width:640px){
+  html{background:white}body{margin:0;width:100%;padding:22px 18px}
+  .grid{gap:12px}
+  nav,.micro,footer{font-size:10px}
+  nav .mark{grid-column:1/4}nav .links{grid-column:4/7;justify-content:end;gap:12px}nav .external{display:none}
+  .hero{grid-template-columns:37% 1fr;padding:54px 0 40px;gap:6%}
+  .portrait{grid-column:1}.hero .right{grid-column:2}
+  .portrait figcaption{font-size:9px;margin-top:6px}
+  h1{font-size:9.5vw}
+  .affiliation{font-size:12px;margin-top:16px}
+  .about,.workhead,#contact{display:block}
+  .about h2,.workhead h2,#contact h2{margin-bottom:17px}
+  .about p{max-width:none}.about{padding-bottom:40px}
+  .work{padding-top:58px}
+  article.grid{grid-template-columns:1fr auto;gap:18px 8px;padding:23px 0 27px}
+  article .date{grid-column:2;text-align:right}article .right{grid-column:1/-1}
+  .date span{display:inline}.date span:before{content:' / '}
+  .big{font-size:13vw}#contact{padding:56px 0}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{html{background:white}body{margin:0;width:100%}.hero,.work,#contact{padding:25px 0}.about{padding-bottom:20px}article{break-inside:avoid}summary,nav,.editbar,#choose{display:none}}
+
+:root{--paper:#f8f8f5;--outside:#eaece8;--ink:#1e2623;--grey:#555f59;--rule:#d9ddd8;--phase1:#3d766f;--phase2:#b27350;--field:#e9ede8}
+:root[data-season=spring]{--paper:#fbf8f5;--outside:#f0eae6;--phase1:#607d72;--phase2:#a46460;--field:#f0ece6}
+:root[data-season=summer]{--paper:#f7f9f5;--outside:#e7ece5;--phase1:#387562;--phase2:#9a7545;--field:#e7eee6}
+:root[data-season=autumn]{--paper:#fbf8f1;--outside:#efe9df;--phase1:#597569;--phase2:#ae623e;--field:#f2ece1}
+:root[data-season=winter]{--paper:#f8f9f9;--outside:#e7ecee;--phase1:#3f7578;--phase2:#a56e52;--field:#e7eeef}
+html{background:var(--outside)}
+html,body{transition:background-color 1.6s ease}
+h1 span:nth-child(2){color:#6b7470}
+nav .links{grid-column:4/6;align-self:center}
+nav .mark{align-self:center}
+.seasons{grid-column:6/7;justify-self:end;display:flex;gap:6px;align-items:center}
+.seasons:before{content:'';background:var(--phase1);border-radius:50%;width:6px;height:6px}
+#season{font:inherit;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;color:var(--ink);background:transparent;border:0;padding:6px 0;max-width:100%}
+#weather{width:100vw;height:100vh;position:fixed;inset:0;z-index:2;pointer-events:none;margin:0;background:transparent}
+.hero{padding:clamp(38px,5.4vw,78px) 0 clamp(42px,5.2vw,70px)}
+.orbit{grid-column:1/4;width:87%;max-width:440px}
+.orbit svg{width:100%;height:auto;display:block;overflow:visible}
+.orbit .gridfield{fill:var(--field);transition:fill 2s}
+.orbit .gridpoints{fill:#627369}
+.orbit .pos{stroke:var(--phase2)}
+.orbit .neg{stroke:var(--phase1)}
+.orbit .pos,.orbit .neg{transition:stroke 1.8s}
+#rotation{transform-origin:200px 200px}
+[data-motion=on] #rotation{animation:librate 16s ease-in-out infinite alternate}
+[data-motion=on] .halo{animation:fade 6s ease-in-out infinite alternate}
+@keyframes librate{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+@keyframes fade{from{opacity:.2}to{opacity:.85}}
+.about{border-top:1px solid var(--rule);padding:30px 0 0}
+.profile{display:grid;grid-template-columns:1fr 1.55fr;gap:var(--gap);align-items:start}
+.portrait{grid-column:2;width:86%;max-width:198px}
+.portrait figcaption{font-size:9px}
+.frame{background:var(--field)}
+.about p:last-child{color:var(--grey)}
+@media(max-width:960px){
+ nav .mark{grid-column:1/3}nav .links{grid-column:3/6;justify-content:center;gap:12px}
+ .profile{grid-template-columns:1fr}.portrait{grid-column:1;width:56%}
+}
+@media(max-width:700px){
+ body{width:100%;margin:0;padding:20px 22px}
+ nav.grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 12px}
+ nav .links{order:3;width:100%;justify-content:start;gap:18px}
+ .hero.grid{display:grid;grid-template-columns:39% 55%;gap:6%;padding:36px 0}
+ .hero .right{grid-column:2}.orbit{width:100%;grid-column:1}h1{font-size:9.45vw}
+ .about.grid{display:flex;flex-direction:column;gap:18px}
+ .profile{display:flex;align-items:center;justify-content:space-between;width:100%}
+ .about h2{margin:0}.portrait{width:105px}.portrait figcaption{display:none}
+ .portrait .frame{aspect-ratio:4/5}
+ #choose{font-size:9px;gap:8px}#choose svg{width:22px;height:22px}
+ .about p{font-size:17px}.affiliation{font-size:12px}
+}
+@media(max-width:390px){nav .mark span{display:none}.affiliation{font-size:11px}.seasons select{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html,body,.orbit .pos,.orbit .neg,.orbit .gridfield{transition:none}}
+@media print{#weather,.seasons{display:none}#rotation,.halo{animation:none!important}.hero{padding:12px 0}.orbit{width:65%}}
+h1{line-height:.94}
+</style>
+<style>
+:root{--body:#343c38;--muted:#586561}
+:root[data-theme=dark]{color-scheme:dark;--paper:#111514;--outside:#080b0a;--field:#1a2422;--ink:#f1f3ed;--body:#d3ddd7;--grey:#adbbb4;--muted:#b3c4bc;--rule:#37423e;--phase1:#93d1c5;--phase2:#e3ac8f}
+:root[data-theme=dark][data-season=spring]{--field:#292320;--paper:#191616;--phase2:#e2a49d}
+:root[data-theme=dark][data-season=summer]{--field:#172922;--paper:#0f1714}
+:root[data-theme=dark][data-season=autumn]{--field:#29251d;--paper:#191713;--phase2:#e3ae7a}
+:root[data-theme=dark][data-season=winter]{--field:#19282a;--paper:#101516;--outside:#090c0d}
+[data-theme=dark] .orbit text{fill:#b0c7c1}
+[data-theme=dark] .orbit .gridpoints{fill:#93b1a7}
+[data-theme=dark] #weather{filter:brightness(1.4)}
+article p,.about p,.view p,.view li{color:var(--body)}
+article h3 a,.view h4 a,.interest h3 a{text-decoration:none}
+article h3 a:hover,.view h4 a:hover,.interest h3 a:hover,.byline a:hover,.about p a:hover{color:var(--phase1);text-decoration:underline}
+a{text-decoration-color:var(--phase1)}
+:focus-visible{outline-color:var(--ink)}
+h1.name span:nth-child(2){color:var(--muted)}
+.name{width:fit-content;transform-origin:left center}
+.name:focus-visible{outline-offset:9px}
+@media(prefers-reduced-motion:no-preference){
+ .name{transition:transform .45s cubic-bezier(.16,.8,.32,1)}
+ .name span{transition:color .4s,transform .45s}
+ .name:is(:hover,:focus-visible){transform:scale(1.048)}
+ .name:is(:hover,:focus-visible) span:nth-child(2){transform:translateX(.09em);color:var(--phase1)}
+}
+nav.grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+nav .links{gap:clamp(12px,2vw,32px)}
+nav .links a{padding:7px 0}
+.controls,.controls button{display:inline-flex;align-items:center;gap:7px}
+.controls button{min-height:32px;font:inherit;text-transform:uppercase;letter-spacing:inherit}
+.controls{gap:17px}
+.controls i{display:inline-block;width:11px;height:11px;border:1px solid;border-radius:50%}
+#motion[aria-pressed=true] i{background:var(--phase1);border-color:var(--phase1)}
+#motion span{color:var(--grey)}
+#theme i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.byline,.viewbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px 20px}
+.byline{margin-top:20px}
+.byline .mail{text-transform:none;font-size:14px;letter-spacing:0}
+.byline a{display:inline-block}
+.about p{font-size:clamp(16px,1.32vw,19px);line-height:1.48;letter-spacing:-.012em}
+.profile{grid-template-columns:1fr 2fr}
+.portrait{width:92%;max-width:242px}
+article .date span{margin-top:6px}
+.date strong{color:var(--phase1)}
+.contacts>.mail{font-size:clamp(20px,2.25vw,34px);letter-spacing:-.04em;display:inline-block;margin-bottom:19px}
+.contacts .big{font-size:min(5.45vw,75px)}
+.contacts .big a:hover{color:var(--phase1)}
+.view{display:none}
+.view:target{display:block;scroll-margin-top:90px}
+.view:target~#home{display:none}
+.viewbar{justify-content:space-between;padding:26px 0;border-top:1px solid var(--rule);margin:22px 0 32px}
+.viewbar a{text-decoration:none}
+.viewbar button{font:inherit;text-transform:uppercase}
+.view h2{font-size:clamp(40px,6vw,85px);letter-spacing:-.066em;line-height:1.05;margin:14px 0 22px;font-weight:550}
+.view h2 span{white-space:nowrap;font-size:.44em;letter-spacing:.02em;vertical-align:middle}
+.view em{color:var(--muted);font-style:normal}
+.cvheader{padding-bottom:35px}
+.cvheader .byline{margin:0 0 15px}
+.cvheader .byline,.cvheader .byline .mail{font-size:16px}
+.cvblock{display:grid;grid-template-columns:30% 1fr;gap:24px;border-top:1px solid var(--rule);padding:34px 0}
+.cvblock h3{font-size:clamp(22px,2.1vw,32px)}
+.entry+.entry{margin-top:27px}
+.entry h4{margin:4px 0 8px;font-weight:550;font-size:21px;letter-spacing:-.03em;line-height:1.2}
+.when{color:var(--muted);font-size:12px;letter-spacing:.025em;text-transform:uppercase}
+.view p,.view li{font-size:16px;line-height:1.48;max-width:72ch}
+.view p+p,.view li+li{margin-top:6px}
+.view ul{margin:10px 0 0;padding-left:17px}
+.view{padding-bottom:46px}
+.interest>p{font-size:clamp(18px,1.8vw,23px);max-width:52ch;letter-spacing:-.02em}
+.interest .entry{border-top:1px solid var(--rule);padding-top:24px;margin-top:30px}
+.interest h3{margin:9px 0 14px;max-width:33ch}
+.study{max-width:690px;background:var(--field);margin:32px auto;padding:clamp(18px,4vw,52px);font-size:16px}
+.study svg,.study input,.study output{display:block}
+.study input{width:100%;margin:20px 0;accent-color:var(--phase1)}
+.study svg{width:100%;margin-bottom:26px}
+.study output{font-variant-numeric:tabular-nums}
+#iris{transition:r .22s}
+footer{border-top:1px solid var(--rule);padding-top:20px}
+dialog{color-scheme:light}
+dialog input[type=url]{min-width:0;flex:1;padding:7px;border:1px solid #aaa;font-size:15px}
+dialog summary{color:#252525}
+[data-theme=dark] .editbar #status{color:var(--grey)}
+[data-theme=dark] .editbar .primary{color:var(--paper);background:var(--ink)}
+@media(max-width:960px){.profile{grid-template-columns:1fr}.portrait{width:78%}}
+@media(max-width:795px){
+ nav.grid{gap:10px}nav .links{order:3;justify-content:flex-start;width:100%;gap:22px}
+ .controls{gap:12px}.controls button{gap:5px}
+ .viewbar{margin:8px 0 15px;padding:20px 0}
+}
+@media(max-width:700px){.portrait{width:106px}.contacts .big{font-size:11.5vw}
+ .cvblock{grid-template-columns:1fr;gap:19px;padding:25px 0}
+ .cvblock h3{color:var(--phase1)}
+ .entry h4{font-size:19px}
+}
+@media(max-width:430px){nav .mark span{display:none}.controls{gap:10px}.name:hover{transform:none}}
+@media print{
+ :root[data-theme],:root{--paper:white!important;--ink:#111!important;--body:#181818!important;--muted:#333!important;--phase1:#222!important;--rule:#aaa!important;color-scheme:light}
+ html,body{background:white!important;color:black!important;padding:0!important}
+ nav.grid,.editbar,.viewbar,footer,#weather{display:none!important}
+ .view{padding:0}.cvheader{padding:0 0 10pt}.view h2{font-size:27pt;margin:6pt 0}
+ .cvheader .byline,.cvheader .byline .mail,.view p,.view li{font-size:9.5pt;line-height:1.32}
+ .cvheader .byline{margin-bottom:7pt}
+ .cvblock{display:block;padding:9pt 0}.cvblock h3{font-size:14pt;margin-bottom:8pt;break-after:avoid}
+ .entry{break-inside:avoid}.entry+.entry{margin-top:10pt}.entry h4{font-size:11pt;margin:3pt 0}
+ .when{font-size:8pt}.view ul{margin:4pt 0 0}.view li+li,.view p+p{margin-top:3pt}
+}
+
+.cvActions{display:flex;align-items:center;gap:20px}
+@media(max-width:380px){.cvActions{gap:10px}}
+@media print{.viewbar,.controls,.editbar{display:none!important}}
+
+</style>
+<style data-editor>
+.editbar{border-top:1px solid var(--rule);margin-top:25px;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.editbar button,dialog button{padding:10px 13px;border:1px solid #bfbfbf;font-weight:550;text-transform:none;letter-spacing:0;font-size:13px}
+.primary{background:#151515;color:#fff;border-color:#151515!important}
+dialog{width:min(93vw,475px);max-height:94dvh;border:none;margin:auto;padding:24px;box-shadow:0 16px 60px #0002;color:#171717}
+dialog::backdrop{background:#0006}
+dialog header,.actions,dialog label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog h2{font-size:22px;letter-spacing:-.04em}
+dialog header button{font-size:21px;padding:0 8px;border:0}
+dialog label{margin:11px 0;font-size:13px;text-transform:none;letter-spacing:0}
+input{accent-color:#111}input[type=range]{width:65%}
+input[type=email]{padding:8px;min-width:0;flex:1;border:1px solid #ccc;font-size:16px}
+dialog canvas{display:block;margin:12px auto;width:min(100%,26vh,220px);height:auto;background:#efefef}
+.actions{margin-top:18px;flex-wrap:wrap}
+dialog p,#status{font:13px/1.45 system-ui,sans-serif;color:#505050;letter-spacing:0;text-transform:none}
+#notice{color:#9b2610;margin:10px 0}
+</style>
+
+</head>
+<body id="top">
+<nav class="grid" aria-label="Main">
+  <a class="mark" href="#top">Junzhuo Lu <span lang="zh-Hans">鲁珺琢</span></a>
+  <div class="links"><a href="#research">Research</a><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#contact">Contact</a></div>
+  <div class="controls" hidden>
+    <button type="button" id="motion" aria-label="Seasonal motion" aria-pressed="true"><i></i> Seasons <span>on</span></button>
+    <button type="button" id="theme" aria-pressed="false" aria-label="Dark mode"><i></i><span>Light</span></button>
+  </div>
+</nav>
+<main>
+<section id="cv" class="view" aria-labelledby="cvname">
+  <div class="viewbar micro"><a href="#about">← About</a><div class="cvActions"><a id="pdfcv" download="Junzhuo-Lu-CV.pdf" href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAobWFpbHRvOmpsMTY2NzhAbnl1LmVkdSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MCA3OTMgMTE3Ljk3IDgwNSBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNSAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL0p1bnpodW8tTHUpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMTM5Ljk3IDc5MyAyMzEuNjggODA1IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3d3dy5saW5rZWRpbi5jb20vaW4vanVuemh1by1sdS1hYTI3ODgzMmIvKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDI1My42OCA3OTMgMzUxLjUyIDgwNSBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKNyAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9zaGFuZ2hhaS5ueXUuZWR1LykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MCA3MTkuNCAxOTQuNjA0MyA3MzIuMSBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKOCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9vcGVucmV2aWV3Lm5ldC9mb3J1bT9pZD0wZnF6aE9rRXRJKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQwIDYwOSA1MTcuNDM0IDYyMS43IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago5IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3NoYW5naGFpLm55dS5lZHUvY29udGVudC9kZWFucy11bmRlcmdyYWR1YXRlLXJlc2VhcmNoLWZ1bmQtZHVyZikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0MCA0NzcuNiAzNDUuNTkyIDQ5MC4zIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9zaGFuZ2hhaS5ueXUuZWR1L3BhZ2UvZ2xvYmFsLWF3YXJkcy1wcm9ncmFtcyM6fjp0ZXh0PUZpcnN0LVllYXIlMjBGZWxsb3dzaGlwJTIwQ2lyY2xlKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQwIDM5My42IDI3Mi40NjgyIDQwNi4zIF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMSAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9jcy5zaGFuZ2hhaS5ueXUuZWR1L25ld3MvZW1wb3dlcmluZy1lZHVjYXRpb24tYWktbnl1LXNoYW5naGFpcy1kaWdpdGFsLWlubm92YXRpb24tY2hhbGxlbmdlLWNvbmNsdWRlcy1zdWNjZXNzZnVsbHkpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNDAgMjYyLjIgMzc4LjMzNCAyNzQuOSBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0Fubm90cyBbIDQgMCBSIDUgMCBSIDYgMCBSIDcgMCBSIDggMCBSIDkgMCBSIDEwIDAgUiAxMSAwIFIgXSAvQ29udGVudHMgMTYgMCBSIC9NZWRpYUJveCBbIDAgMCA2MTIgODY2IF0gL1BhcmVudCAxNSAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgCiAgL1RyYW5zIDw8Cgo+PiAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTMgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxNSAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjE0IDAgb2JqCjw8Ci9BdXRob3IgKEp1bnpodW8gTHUpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjYxNDE2NTgtMDUnMDAnKSAvQ3JlYXRvciAoYW5vbnltb3VzKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjEyMjYxNDE2NTgtMDUnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAodW5zcGVjaWZpZWQpIC9UaXRsZSAoSnVuemh1byBcKE1hbmR5XCkgTHUgfCBDdXJyaWN1bHVtIHZpdGFlKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjE1IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgMTIgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxNiAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyODA2Cj4+CnN0cmVhbQpHYXUwRWdOKSU8JnEwTFVvWk0rdUNDOClbUCxHLSo4dG5ccE4oRFhmLl9ncG0rWWJsL0srJWImb1tlJFUhNShePiolUWJUUVxZXS5vXjI7OGR1WFlpcmM/PFBaaWtXYUplbzQ1MyVoO2BpOnJUS1gjV2pUY1JfL19TS24/XW5Jc1pyJiEpMClEazxBOFxEUlNgJUY9SjJhMFNQQEJdIlFzXzVlbVtvVyIxS28yYF4pVDw9VStHNDBwOEgyQkQhNS8/R0pgZVk6XUVUaHU4NztoJDJwdXIkLCZ0YDh0TipFXypKJitoPlVSZj9VUkc/V1RjNmRjLF01KVhJPkUsT1ZZXnMoNmBlYU4yOD47bzxqP3FtWkAyL2BDbVRQTl06QzYjciJybzskUDM/PDc7RF9KQjRoUTsvRGVEa2dmJTE+QEpTMF0sXzljSC5PJCZvUlVUJGI7cTBNYDYvbl9HK1hQRUI4MVMqWU5BQV46LlJpOEc0UkxANjJeXkYmXWJtN2lhRVwxMGk1Zm9MI0FiPzw/LlpnWzlDKWJfMC0xT2x1bXFTITlWXUo8TiZCRiE8J1NWInNpK0heblluKz0xY2BBNz5MTSwlWyZkNCRTJnFcM2xOc2YnPS1nXj8lPzssZCEmUGdbQC1LRVlDcCEmW2NOPVYmXG9OQUkhQUlHWmk+SWBXJm40cjUvRSRyVmpsV1EsLD1RVzpwRVtGUEBccmUoQig7LkZXSS84NHFZZi0qazhdUGtnMDo3XDMvJTNAYmA6M0N0YFJCUVM9TCZzV1tNb19eJW0wJm5dWDN0P0pjZD9zZk5jPEwnalJWYCJKcTJQZSJvSzdHbSpFb0BMU2luXEZCc2FaPkRfb3BmbGtqXG41Z3NiaFh1QyNtXVxeWj4kV2NOI3Nfc1hGVyQoQW9wIW1VNkxCIz5yVF5KYTtXP2xmWDlMcG5sMloqcl1nciFSMjBZWkNEW2osViskVDdmTDJublktRUU5Iyp1bTRpSC9obEkuS19zKkUpWiVlQ1xJW3BvUyw1QmhQdHUuPXFzQURuOXBKcFZYb1ZOVmNkb2FYJCEyaTUxRkRKdS11ZWVycSU5b1JqbSZsIkdsIiYpRkRQTW4+PklmYWhmZmN1RyJ1YSg5ZjBWJUxyZ0plcVEhRG0+bjZELicmX2EsL0gzRio+bGZxQTRDb1srSj08WTo+bE9hOidBcjFfXU1PXzVcOi9NIT8rLGBgaSIoX2c9PiRAJT0rLCwnVTcvQXM8JEIob1k+ViVMbVtgVigtYEQoLzJYIiJMUlJ1XSYtQS9NYytyIj1OUEUzSmFvNydYdUFGPSZtQUY3Ti1tVksiZ1Fza2NBIWhoMi1PRCoqJSkzOUBvaHE3T2BvVTRuQmBQc2svSTBKPE8qQ203XjwnQlIpWnVWJ1knNj8qLFdiXDpXSThfK1IvVHVtPmN0O0Q7YCNoPy84OEJlKyloZCRFIWktOVErUm1TJnQ8V1poWjBRJWMhXjlGYlJBJ0g/WVxGTVRec2FGTiRqTDFlSiolVSFjJTpWUWhTWi1iLjZAJm9bWy0+bFZOKCgzaCFLKWtPUzU+Jk1pX2MlKSw/XiliQFJCYiglU2lrODZEITxvRFpwMkJkPjhxbW1NSF0wZ0IoRG5jazFhUG8mS01YLjZfWVw3USQkRkp0KjRecmdCbSFcaXI6YTYuV1FTai89OU8pOW9KNlYtUkUvUXA/N0o8L0pPVWZTNzNiblg1NF51Pmh0L1FvcTtwWj1LZmdoQy5VcTlAKGFIKHM/SUxcS0klWUBnLD4mczpWUFEjPzo9WEtoQUlWPi9JXkdeczk2KzIsW0dlbFxMP08uYWElRTBJJG5MKSEhUzRBSEhoLCxPK0ZKWmhTaVhJNmJHWXUubUFNPUc1JUlDKlRYVCFmUkI0ZWpNbjExT2doVldaN1hALlBuVl5GWy1yZidaKkhXUUFXSCM/XVtGMmhKUXIuVyxZQWgmSis/NyNGIjFGNDNHZkUvU0QoTlUzXDNdXD9acUxwRzliaDBCNGRnMGFcU3RAQ0pSWmVoaT9HVlphQV4raVNmXUlXK1FIWyxacz5JMyUnZEtCU0lIQmZEdGRiW1owZFs1NjUyS2FuUSM6Uko0OzkkUGxEWkVbVjNWNGpsLWJIVEBLYFdCVnJTTkJRWj1lWCdNVCpmK3I7OGZdOU9fcj5UJk08XjE+XG1ySzltRV4oIlBDSj9OamZZKzEtJHNQcD9IImUkSlFEUTVgWVQ4Xjo1UHU9MjpBcWxmRjsnOzw3N0M/LkNuNzBbPUpQQTRJNjVoNTdEOmgwTE8mZjpANXBQSz1XSCQrTlFgVDlfLmdoXHAtIU1XK0FCVFcwIXBqYz1ERGxZZy5gKE03bztSaylVK2xwRWNVLD4nSVdbK1VEayRJXjEzKEBWMjc5Y189SGowY0pGPCZGYFs2ZFc8IlZyOzVmNzJhNyhFQlZabSk2OTNidVxPIUpfQWpDVGJOXVlpOlEkYlEtbkEoImkpZWArKFEhN2xfOz4scjhgZDNsUy0nbDZxV0hFMUZhPmg8RzBeK2YtYzJfcjdUV1JhNVlmaUkjQjVUblpqTTxqUlFgXXRtPSdqVV1aJDBWLWBpVmMpZTRHOENaaCMyaTtSU0wjJ0U7USQ/aXFFJkdsIiUxQTxsJygsVCQ4JTwwQi0uaytmQjVZWiZWMFI7XzFZL1lkSCw9VmN1J2w8JzBxMVpyRCsxWV5jNDtETCgmbyUxVTBaNFs+bWBRR1VldF1jZDZTZi9Rbi9SLzo7WnBFUVsrUVw6bSZONTlHKmNFMFguamQ3JGk7IWROdU5cZWw2Mk9yZzRmPF1ZYGJoN1VkJjZLZ1A9OV5iNlg4SShoVGxsNHUjN1QlalxDXEQsUHUqQyUxYENmVGBGcStnQSVKQWtlKzBmYG9bIiQyL1hoLk1WI3BSPzYsMV5hN1pdPG84WkIvU29oIUdkIWQrXWFMNG00TiksYyJcUUsmKXEqbzxoSUVOJm5pKHRCKV5oVSI5P2w0KGlTJ1IyJSpjTCxcSEc/XnItMXEkKjomM0VFQkZDRDhXPF8xY0kpW1ROLjMvXjxDVl8sJSY/dHVdYzFpczdFMjRXaTllQlwzVjw3W2QjMjZybF5EXnJaPlxBLU02LyQjUSVONlFJbyk2KCxBWEs3Oy9fT2RwanAiVywvNlNLbSFVI1hEZmpEJmpaJDAuTHI9QUVlbGJfRnUmU1omI1dMUjBwWlJlQSJrWkBBQzU2T0VzJEJnIk87UiFzYWlbL29sSlsyOTtiOilOVi8+dWVCbEA/RzMuZD5BWEk7KnNSQ2lYZXRFRkIiUVFuYm5lNWRgJDpFcSM1LXQ/O0tbcVchb0pWRiRGVmpoUUtcZTZfLiFAWChXMEtXQylaIm0uPk1BbihTPCFxXCtZVzJoQXAlXlBlTGZPJ2pTWipUO18jLEllTlEoVG9waUU5LHFIZCVcaDg1V0FYIUhHMiRZOj5DM0VCZk1oNydMSVA4RTQ0NV1MZzspNlM+JkFeQk9mXHVAKU4oTSxQK0UlWCZSRnApRjEuYURgSV9iYTM3MWUlWkNcRDNla2lXZmZTI0NXNFYncEYjXzc1RFBFYCFPMzI1NWxZSmI3SyErc149NTxbNVloMWZuXWkoS1xzNiVddW47OycjY0dJUDxWL1FtYTNrKzNbTEY7NE5bXCQlZFhtZjRGTFhrbmE+J1QkTzRTcT88aVI8U34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgMTcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA0NzcgMDAwMDAgbiAKMDAwMDAwMDY0NCAwMDAwMCBuIAowMDAwMDAwODMxIDAwMDAwIG4gCjAwMDAwMDA5OTYgMDAwMDAgbiAKMDAwMDAwMTE3NSAwMDAwMCBuIAowMDAwMDAxMzg1IDAwMDAwIG4gCjAwMDAwMDE2MTkgMDAwMDAgbiAKMDAwMDAwMTg4MSAwMDAwMCBuIAowMDAwMDAyMTM5IDAwMDAwIG4gCjAwMDAwMDIyMDkgMDAwMDAgbiAKMDAwMDAwMjUwMyAwMDAwMCBuIAowMDAwMDAyNTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDZkNzc3Y2M3MDliY2ZiNmRmYjVmMjI0MzcxMmVmODUwPjw2ZDc3N2NjNzA5YmNmYjZkZmI1ZjIyNDM3MTJlZjg1MD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gMTQgMCBSCi9Sb290IDEzIDAgUgovU2l6ZSAxNwo+PgpzdGFydHhyZWYKNTQ2MgolJUVPRgo=">Download PDF ↓</a><button id="printcv" type="button" hidden>Print</button></div></div>
+  <header class="cvheader">
+    <div class="micro">Curriculum vitae</div>
+    <h2 id="cvname">Junzhuo <em>(Mandy)</em> Lu <span lang="zh-Hans">鲁珺琢</span></h2>
+    <div class="byline"><a class="mail" href="mailto:jl16678@nyu.edu">jl16678@nyu.edu</a> <a href="https://github.com/Junzhuo-Lu" target="_blank" rel="noopener noreferrer">GitHub ↗</a> <a href="https://www.linkedin.com/in/junzhuo-lu-aa278832b/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+    <p>Machine learning, numerical methods, and computational physics</p>
+  </header>
+  <section class="cvblock"><h3>Education</h3><div>
+    <div class="entry"><div class="when">2024 – May 2028 (expected)</div><h4><a href="https://shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">New York University Shanghai</a></h4>
+    <p>B.S. in Computer Science · Minor in Physics</p>
+    <p>Cumulative GPA 3.928/4.00 · Computer Science GPA 4.00/4.00</p>
+    <p>Selected coursework includes Algorithms, Operating Systems, Machine Learning, Computer Vision, Quantum Mechanics, and Human–Computer Interaction.</p></div>
+    <div class="entry"><div class="when">2026 – 2027</div><h4><a href="https://www.nyu.edu/" target="_blank" rel="noopener noreferrer">New York University</a> · Study Away</h4><p>Junior year in New York.</p></div>
+  </div></section>
+  <section class="cvblock"><h3>Publications</h3><div><div class="entry">
+    <div class="when">ICLR 2027 · Accepted · Co-author</div>
+    <h4><a href="https://openreview.net/forum?id=0fqzhOkEtI" target="_blank" rel="noopener noreferrer">Machine Learning Force Fields Without Precomputed Labels: Variational Kohn-Sham Training</a></h4>
+    <p><a href="https://openreview.net/forum?id=0fqzhOkEtI" target="_blank" rel="noopener noreferrer">OpenReview ↗</a> · <a href="#research">Research overview</a></p>
+  </div></div></section>
+  <section class="cvblock"><h3>Research</h3><div>
+    <div class="entry"><div class="when">Ongoing</div><h4>Trajectory-based initialization for Kohn–Sham DFT</h4>
+    <p>On <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7f755e271717450020fda40f020922dd-Abstract.html" target="_blank" rel="noopener noreferrer">QH9</a> molecular dynamics trajectories, I compare Fock matrix extrapolation with equivariant residual prediction, measuring convergence, total runtime, and sensitivity to numerical errors.</p></div>
+    <div class="entry"><div class="when">May 2026 – present</div><h4>Self-refining training for amortized DFT</h4>
+    <p><a href="https://shanghai.nyu.edu/content/deans-undergraduate-research-fund-durf" target="_blank" rel="noopener noreferrer">Deans’ Undergraduate Research Fund</a> · <a href="https://sheng-jie-wang.github.io/" target="_blank" rel="noopener noreferrer">Prof. Shengjie Wang</a></p>
+    <ul><li>Trained equivariant networks by minimizing Kohn–Sham energy without precomputed ground-state labels.</li>
+    <li>Ran 145+ training and evaluation experiments on 100,000 molecular conformations using Slurm, Hydra, and Weights &amp; Biases on NYU’s multi-GPU cluster.</li>
+    <li>In SCF initialization experiments, reduced iterations to chemical accuracy by 46% relative to a superposition of atomic densities.</li></ul></div>
+    <div class="entry"><div class="when">Feb – Apr 2025</div><h4>Music recommendation through skip patterns</h4><p><a href="https://shanghai.nyu.edu/page/global-awards-programs#:~:text=First-Year%20Fellowship%20Circle" target="_blank" rel="noopener noreferrer">First-Year Fellowship Circle</a> · <a href="https://shanghai.nyu.edu/academics/faculty/directory/hongyi-wen" target="_blank" rel="noopener noreferrer">Prof. Hongyi Wen</a></p>
+    <p>Analyzed interaction data from fixed playlists and clustered listeners by skip behavior to study differences in listening preferences.</p></div>
+  </div></section>
+  <section class="cvblock"><h3>Projects</h3><div>
+    <div class="entry"><div class="when">Ongoing</div><h4><a href="#projects">Personalized EV route planning</a></h4>
+    <p>Investigating how individual driving habits affect energy estimates and charging decisions in a Geneva routing prototype. Driver calibration has been tested on simulated trips.</p></div>
+    <div class="entry"><div class="when">Nov 2024 – Apr 2025</div><h4>Surgical simulation demo</h4>
+    <p>Finalist · <a href="https://cs.shanghai.nyu.edu/news/empowering-education-ai-nyu-shanghais-digital-innovation-challenge-concludes-successfully" target="_blank" rel="noopener noreferrer">NYU Shanghai Digital Innovation Challenge</a></p><p>Designed components of a sensor-based demo, collected and processed Arduino data, and proposed a library of reference procedures for comparison during simulated practice.</p></div>
+  </div></section>
+  <section class="cvblock"><h3>Teaching &amp; service</h3><div>
+    <div class="entry"><div class="when">Jan – May 2026</div><h4>Learning Assistant · <a href="https://shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Shanghai</a></h4><p>Helped students with programming concepts, assignments, and debugging in Introduction to Computer Programming and Introduction to Computer and Data Science.</p></div>
+    <div class="entry"><h4>Camp Counselor · Migrant Youth Summer Camp</h4><p>Mentored students in grades 5–7 at NYU Shanghai through educational activities, social and emotional learning, and career exploration.</p></div>
+  </div></section>
+  <section class="cvblock"><h3>Technical skills</h3><div>
+    <div class="entry"><p><b>Programming</b>　Python, C, C++, Java</p><p><b>Scientific computing</b>　PyTorch, NumPy</p><p><b>Research tools</b>　Linux, Slurm, Git, Hydra, Weights &amp; Biases</p></div>
+  </div></section>
+</section>
+<section class="view interest" id="running">
+  <div class="viewbar micro"><a href="#about">← About</a><a href="#photography">Photography →</a></div>
+  <div class="micro">Outside research　/　01</div><h2>Long-distance running</h2>
+  <p>I ran the 800 metres in high school and kept up a weekly running routine. These days, I enjoy longer distances. Move the slider to see how the same pace translates across three distances.</p>
+  <div class="study">
+    <svg viewBox="0 0 540 176" aria-hidden="true" fill="none" stroke="currentColor">
+      <g opacity=".48"><rect x="36" y="12" width="468" height="152" rx="76"/><rect x="45" y="21" width="450" height="134" rx="67"/><rect x="54" y="30" width="432" height="116" rx="58"/><rect x="63" y="39" width="414" height="98" rx="49"/><path d="M330 12v27m0 98v27"/></g>
+      <path d="M330 155H112A67 67 0 0 1 112 21H390" stroke="var(--phase2)" stroke-width="3"/><circle cx="390" cy="21" r="5" fill="var(--phase2)" stroke="none"/>
+      <text id="paceLabel" x="270" y="100" font-family="Helvetica,Arial,sans-serif" font-size="32" text-anchor="middle" stroke="none" fill="currentColor">5:30 / km</text>
+    </svg>
+    <label for="pace">Pace calculator</label><input id="pace" type="range" min="180" max="540" step="5" value="330">
+    <div class="byline" aria-live="polite"><output id="five">5 km · 27:30</output><output id="ten">10 km · 55:00</output><output id="half">Half marathon · 1:56:02</output></div>
+  </div>
+</section>
+<section class="view interest" id="photography">
+  <div class="viewbar micro"><a href="#about">← About</a><a href="#reading">Reading →</a></div>
+  <div class="micro">Outside research　/　02</div><h2>Photography</h2>
+  <p>One intersection of photography and physics is the aperture. At a fixed focal length, doubling the f-number halves the diameter of the entrance pupil and reduces its area to a quarter.</p>
+  <div class="study">
+    <svg viewBox="0 0 480 226" aria-hidden="true"><g transform="translate(240,113)">
+      <circle r="105" fill="none" stroke="currentColor" opacity=".45" stroke-dasharray="1 5"/>
+      <circle r="95" fill="var(--ink)"/><circle r="89" fill="none" stroke="var(--paper)" opacity=".45"/>
+      <circle id="iris" r="30" fill="var(--field)" stroke="var(--phase2)" stroke-width="2"/>
+    </g></svg>
+    <label for="stop">Aperture study</label><input id="stop" type="range" min="0" max="7" step="1" value="3">
+    <output id="fnum" aria-live="polite">f/4 · 1/8 of the light at f/1.4</output>
+  </div>
+</section>
+<section class="view interest" id="reading">
+  <div class="viewbar micro"><a href="#about">← About</a><a href="#running">Running →</a></div>
+  <div class="micro">Outside research　/　03</div><h2>Reading notes</h2>
+  <p>Two papers behind my current work, and the questions I took from them.</p>
+  <div class="entry"><div class="when">Yu et al. · NeurIPS 2023</div><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7f755e271717450020fda40f020922dd-Abstract.html" target="_blank" rel="noopener noreferrer">QH9: A Quantum Hamiltonian Prediction Benchmark for QM9 Molecules</a></h3><p>A trajectory gives us something that isolated geometries cannot. We know the order in which the molecule visited each configuration. How much of the next electronic state can we recover from that history alone?</p></div>
+  <div class="entry"><div class="when">Kim et al. · ICML 2026</div><h3><a href="https://proceedings.mlr.press/v306/kim26an.html" target="_blank" rel="noopener noreferrer">Machine Learning Hamiltonians are Accurate Energy-Force Predictors</a></h3><p>Kim and colleagues use energies and forces to evaluate a predicted Hamiltonian. For an SCF initializer, I want to add one more test. Does a smaller matrix error actually save time once we include the cost of prediction?</p></div>
+</section>
+
+<div id="home">
+  <header class="hero grid">
+    <figure class="orbit">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orbTitle">
+        <title id="orbTitle">Two phases of a hydrogen 2p orbital, drawn as wavefunction contours</title>
+        <defs>
+          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" class="gridpoints" opacity=".26"/></pattern>
+          <g id="contours"><path d="M2.5,0.0 2.6,3.2 2.9,8.1 3.4,14.7 4.1,22.4 5.0,30.4 6.1,38.3 7.4,46.0 8.9,53.2 10.6,59.9 12.5,66.2 14.5,72.0 16.8,77.3 19.2,82.3 21.7,86.8 24.5,91.0 27.3,94.8 30.4,98.3 33.5,101.4 36.8,104.3 40.2,106.8 43.7,109.0 47.4,111.0 51.1,112.6 54.9,114.0 58.8,115.2 62.7,116.0 66.8,116.6 70.8,117.0 74.9,117.1 79.1,116.9 83.2,116.5 87.4,115.9 91.6,115.0 95.7,113.9 99.8,112.6 104.0,111.0 108.0,109.2 112.0,107.2 116.0,105.0 119.9,102.6 123.7,100.0 127.4,97.2 131.0,94.1 134.6,90.9 138.0,87.6 141.3,84.0 144.4,80.3 147.4,76.4 150.3,72.4 153.0,68.3 155.6,64.0 158.0,59.5 160.2,55.0 162.3,50.3 164.2,45.6 165.8,40.8 167.3,35.8 168.7,30.9 169.8,25.8 170.7,20.7 171.4,15.6 171.9,10.4 172.2,5.2 172.3,-0.0 172.2,-5.2 171.9,-10.4 171.4,-15.6 170.7,-20.7 169.8,-25.8 168.7,-30.9 167.3,-35.8 165.8,-40.8 164.2,-45.6 162.3,-50.3 160.2,-55.0 158.0,-59.5 155.6,-64.0 153.0,-68.3 150.3,-72.4 147.4,-76.4 144.4,-80.3 141.3,-84.0 138.0,-87.6 134.6,-90.9 131.0,-94.1 127.4,-97.2 123.7,-100.0 119.9,-102.6 116.0,-105.0 112.0,-107.2 108.0,-109.2 104.0,-111.0 99.8,-112.6 95.7,-113.9 91.6,-115.0 87.4,-115.9 83.2,-116.5 79.1,-116.9 74.9,-117.1 70.8,-117.0 66.8,-116.6 62.7,-116.0 58.8,-115.2 54.9,-114.0 51.1,-112.6 47.4,-111.0 43.7,-109.0 40.2,-106.8 36.8,-104.3 33.5,-101.4 30.4,-98.3 27.3,-94.8 24.5,-91.0 21.7,-86.8 19.2,-82.3 16.8,-77.3 14.5,-72.0 12.5,-66.2 10.6,-59.9 8.9,-53.2 7.4,-46.0 6.1,-38.3 5.0,-30.4 4.1,-22.4 3.4,-14.7 2.9,-8.1 2.6,-3.2Z"/>
+<path d="M3.3,0.0 3.4,2.8 3.7,6.6 4.2,11.5 4.8,17.3 5.7,23.6 6.7,30.1 7.8,36.6 9.2,42.8 10.7,48.8 12.4,54.4 14.3,59.7 16.3,64.7 18.5,69.3 20.8,73.6 23.3,77.5 25.9,81.1 28.6,84.5 31.5,87.5 34.5,90.3 37.6,92.7 40.8,94.9 44.0,96.9 47.4,98.6 50.9,100.0 54.4,101.2 58.0,102.1 61.6,102.8 65.3,103.2 69.0,103.5 72.8,103.5 76.6,103.2 80.3,102.8 84.1,102.1 87.9,101.2 91.6,100.1 95.4,98.8 99.1,97.3 102.7,95.6 106.3,93.6 109.8,91.5 113.3,89.2 116.6,86.8 119.9,84.1 123.1,81.3 126.2,78.3 129.2,75.1 132.1,71.8 134.8,68.4 137.4,64.8 139.9,61.1 142.2,57.3 144.4,53.3 146.4,49.3 148.2,45.1 149.9,40.9 151.5,36.5 152.8,32.1 154.0,27.7 155.0,23.1 155.9,18.6 156.5,14.0 157.0,9.3 157.2,4.7 157.3,-0.0 157.2,-4.7 157.0,-9.3 156.5,-14.0 155.9,-18.6 155.0,-23.1 154.0,-27.7 152.8,-32.1 151.5,-36.5 149.9,-40.9 148.2,-45.1 146.4,-49.3 144.4,-53.3 142.2,-57.3 139.9,-61.1 137.4,-64.8 134.8,-68.4 132.1,-71.8 129.2,-75.1 126.2,-78.3 123.1,-81.3 119.9,-84.1 116.6,-86.8 113.3,-89.2 109.8,-91.5 106.3,-93.6 102.7,-95.6 99.1,-97.3 95.4,-98.8 91.6,-100.1 87.9,-101.2 84.1,-102.1 80.3,-102.8 76.6,-103.2 72.8,-103.5 69.0,-103.5 65.3,-103.2 61.6,-102.8 58.0,-102.1 54.4,-101.2 50.9,-100.0 47.4,-98.6 44.0,-96.9 40.8,-94.9 37.6,-92.7 34.5,-90.3 31.5,-87.5 28.6,-84.5 25.9,-81.1 23.3,-77.5 20.8,-73.6 18.5,-69.3 16.3,-64.7 14.3,-59.7 12.4,-54.4 10.7,-48.8 9.2,-42.8 7.8,-36.6 6.7,-30.1 5.7,-23.6 4.8,-17.3 4.2,-11.5 3.7,-6.6 3.4,-2.8Z"/>
+<path d="M4.5,0.0 4.6,2.5 4.9,5.5 5.3,9.2 5.8,13.6 6.6,18.4 7.5,23.6 8.6,28.8 9.8,34.0 11.1,39.0 12.7,43.9 14.3,48.6 16.2,53.0 18.1,57.2 20.2,61.1 22.4,64.7 24.7,68.1 27.2,71.2 29.8,74.1 32.4,76.7 35.2,79.1 38.1,81.2 41.0,83.1 44.0,84.8 47.1,86.2 50.3,87.4 53.5,88.4 56.8,89.2 60.1,89.7 63.4,90.0 66.8,90.2 70.1,90.1 73.5,89.8 76.9,89.3 80.3,88.6 83.7,87.7 87.0,86.6 90.3,85.4 93.6,83.9 96.8,82.3 99.9,80.5 103.0,78.5 106.1,76.4 109.0,74.1 111.9,71.6 114.6,69.0 117.3,66.3 119.9,63.4 122.3,60.4 124.7,57.2 126.9,54.0 129.0,50.6 130.9,47.1 132.7,43.6 134.4,39.9 135.9,36.1 137.3,32.3 138.5,28.4 139.6,24.5 140.5,20.5 141.2,16.4 141.8,12.3 142.2,8.2 142.5,4.1 142.5,-0.0 142.5,-4.1 142.2,-8.2 141.8,-12.3 141.2,-16.4 140.5,-20.5 139.6,-24.5 138.5,-28.4 137.3,-32.3 135.9,-36.1 134.4,-39.9 132.7,-43.6 130.9,-47.1 129.0,-50.6 126.9,-54.0 124.7,-57.2 122.3,-60.4 119.9,-63.4 117.3,-66.3 114.6,-69.0 111.9,-71.6 109.0,-74.1 106.1,-76.4 103.0,-78.5 99.9,-80.5 96.8,-82.3 93.6,-83.9 90.3,-85.4 87.0,-86.6 83.7,-87.7 80.3,-88.6 76.9,-89.3 73.5,-89.8 70.1,-90.1 66.8,-90.2 63.4,-90.0 60.1,-89.7 56.8,-89.2 53.5,-88.4 50.3,-87.4 47.1,-86.2 44.0,-84.8 41.0,-83.1 38.1,-81.2 35.2,-79.1 32.4,-76.7 29.8,-74.1 27.2,-71.2 24.7,-68.1 22.4,-64.7 20.2,-61.1 18.1,-57.2 16.2,-53.0 14.3,-48.6 12.7,-43.9 11.1,-39.0 9.8,-34.0 8.6,-28.8 7.5,-23.6 6.6,-18.4 5.8,-13.6 5.3,-9.2 4.9,-5.5 4.6,-2.5Z"/>
+<path d="M6.0,0.0 6.1,2.3 6.3,4.8 6.7,7.7 7.2,11.0 7.9,14.6 8.7,18.6 9.6,22.6 10.7,26.8 11.9,30.9 13.3,35.0 14.7,39.0 16.3,42.8 18.1,46.4 19.9,49.9 21.9,53.1 23.9,56.2 26.1,59.0 28.4,61.7 30.7,64.1 33.2,66.3 35.7,68.3 38.3,70.1 41.0,71.7 43.8,73.1 46.5,74.3 49.4,75.3 52.3,76.1 55.2,76.7 58.2,77.1 61.1,77.3 64.1,77.4 67.1,77.2 70.1,76.9 73.1,76.4 76.1,75.7 79.0,74.8 82.0,73.8 84.9,72.6 87.7,71.3 90.5,69.8 93.2,68.1 95.9,66.3 98.5,64.3 101.1,62.2 103.5,60.0 105.9,57.6 108.1,55.2 110.3,52.5 112.4,49.8 114.3,47.0 116.2,44.1 117.9,41.1 119.5,38.0 121.0,34.8 122.3,31.5 123.5,28.2 124.6,24.8 125.6,21.3 126.4,17.9 127.0,14.3 127.5,10.8 127.9,7.2 128.1,3.6 128.2,-0.0 128.1,-3.6 127.9,-7.2 127.5,-10.8 127.0,-14.3 126.4,-17.9 125.6,-21.3 124.6,-24.8 123.5,-28.2 122.3,-31.5 121.0,-34.8 119.5,-38.0 117.9,-41.1 116.2,-44.1 114.3,-47.0 112.4,-49.8 110.3,-52.5 108.1,-55.2 105.9,-57.6 103.5,-60.0 101.1,-62.2 98.5,-64.3 95.9,-66.3 93.2,-68.1 90.5,-69.8 87.7,-71.3 84.9,-72.6 82.0,-73.8 79.0,-74.8 76.1,-75.7 73.1,-76.4 70.1,-76.9 67.1,-77.2 64.1,-77.4 61.1,-77.3 58.2,-77.1 55.2,-76.7 52.3,-76.1 49.4,-75.3 46.5,-74.3 43.8,-73.1 41.0,-71.7 38.3,-70.1 35.7,-68.3 33.2,-66.3 30.7,-64.1 28.4,-61.7 26.1,-59.0 23.9,-56.2 21.9,-53.1 19.9,-49.9 18.1,-46.4 16.3,-42.8 14.7,-39.0 13.3,-35.0 11.9,-30.9 10.7,-26.8 9.6,-22.6 8.7,-18.6 7.9,-14.6 7.2,-11.0 6.7,-7.7 6.3,-4.8 6.1,-2.3Z"/>
+<path d="M8.1,0.0 8.1,2.0 8.3,4.2 8.6,6.5 9.1,9.0 9.7,11.8 10.4,14.7 11.2,17.8 12.1,21.0 13.2,24.3 14.3,27.5 15.6,30.7 17.0,33.8 18.5,36.8 20.1,39.7 21.8,42.5 23.6,45.1 25.5,47.6 27.4,49.9 29.5,52.1 31.6,54.1 33.8,55.9 36.1,57.6 38.4,59.0 40.8,60.3 43.2,61.5 45.6,62.5 48.1,63.2 50.7,63.9 53.2,64.3 55.8,64.6 58.4,64.8 61.0,64.7 63.6,64.6 66.2,64.2 68.8,63.7 71.3,63.1 73.9,62.3 76.4,61.3 78.8,60.2 81.3,59.0 83.6,57.6 86.0,56.1 88.2,54.5 90.4,52.8 92.5,50.9 94.6,48.9 96.6,46.8 98.4,44.7 100.2,42.4 101.9,40.0 103.5,37.5 105.0,34.9 106.4,32.3 107.7,29.6 108.9,26.8 109.9,24.0 110.9,21.1 111.7,18.2 112.4,15.2 112.9,12.2 113.4,9.2 113.7,6.1 113.9,3.1 113.9,-0.0 113.9,-3.1 113.7,-6.1 113.4,-9.2 112.9,-12.2 112.4,-15.2 111.7,-18.2 110.9,-21.1 109.9,-24.0 108.9,-26.8 107.7,-29.6 106.4,-32.3 105.0,-34.9 103.5,-37.5 101.9,-40.0 100.2,-42.4 98.4,-44.7 96.6,-46.8 94.6,-48.9 92.5,-50.9 90.4,-52.8 88.2,-54.5 86.0,-56.1 83.6,-57.6 81.3,-59.0 78.8,-60.2 76.4,-61.3 73.9,-62.3 71.3,-63.1 68.8,-63.7 66.2,-64.2 63.6,-64.6 61.0,-64.7 58.4,-64.8 55.8,-64.6 53.2,-64.3 50.7,-63.9 48.1,-63.2 45.6,-62.5 43.2,-61.5 40.8,-60.3 38.4,-59.0 36.1,-57.6 33.8,-55.9 31.6,-54.1 29.5,-52.1 27.4,-49.9 25.5,-47.6 23.6,-45.1 21.8,-42.5 20.1,-39.7 18.5,-36.8 17.0,-33.8 15.6,-30.7 14.3,-27.5 13.2,-24.3 12.1,-21.0 11.2,-17.8 10.4,-14.7 9.7,-11.8 9.1,-9.0 8.6,-6.5 8.3,-4.2 8.1,-2.0Z"/>
+<path d="M10.7,0.0 10.8,1.8 10.9,3.6 11.2,5.5 11.6,7.5 12.1,9.6 12.6,11.8 13.3,14.1 14.1,16.5 15.0,19.0 16.0,21.4 17.1,23.9 18.2,26.3 19.5,28.7 20.9,31.0 22.3,33.2 23.8,35.4 25.4,37.4 27.1,39.3 28.8,41.2 30.6,42.9 32.4,44.4 34.3,45.9 36.3,47.1 38.3,48.3 40.3,49.3 42.4,50.2 44.5,51.0 46.7,51.6 48.8,52.1 51.0,52.4 53.2,52.6 55.4,52.6 57.6,52.6 59.8,52.4 61.9,52.0 64.1,51.5 66.2,50.9 68.4,50.2 70.4,49.4 72.5,48.4 74.5,47.3 76.5,46.1 78.4,44.8 80.2,43.4 82.0,41.9 83.7,40.3 85.4,38.6 87.0,36.8 88.5,35.0 89.9,33.0 91.3,31.0 92.5,28.9 93.7,26.7 94.8,24.5 95.8,22.2 96.7,19.9 97.5,17.5 98.1,15.1 98.7,12.6 99.2,10.1 99.6,7.6 99.9,5.1 100.0,2.5 100.1,-0.0 100.0,-2.5 99.9,-5.1 99.6,-7.6 99.2,-10.1 98.7,-12.6 98.1,-15.1 97.5,-17.5 96.7,-19.9 95.8,-22.2 94.8,-24.5 93.7,-26.7 92.5,-28.9 91.3,-31.0 89.9,-33.0 88.5,-35.0 87.0,-36.8 85.4,-38.6 83.7,-40.3 82.0,-41.9 80.2,-43.4 78.4,-44.8 76.5,-46.1 74.5,-47.3 72.5,-48.4 70.4,-49.4 68.4,-50.2 66.2,-50.9 64.1,-51.5 61.9,-52.0 59.8,-52.4 57.6,-52.6 55.4,-52.6 53.2,-52.6 51.0,-52.4 48.8,-52.1 46.7,-51.6 44.5,-51.0 42.4,-50.2 40.3,-49.3 38.3,-48.3 36.3,-47.1 34.3,-45.9 32.4,-44.4 30.6,-42.9 28.8,-41.2 27.1,-39.3 25.4,-37.4 23.8,-35.4 22.3,-33.2 20.9,-31.0 19.5,-28.7 18.2,-26.3 17.1,-23.9 16.0,-21.4 15.0,-19.0 14.1,-16.5 13.3,-14.1 12.6,-11.8 12.1,-9.6 11.6,-7.5 11.2,-5.5 10.9,-3.6 10.8,-1.8Z"/>
+<path d="M14.2,0.0 14.3,1.5 14.4,3.0 14.6,4.6 14.9,6.1 15.3,7.8 15.8,9.4 16.3,11.1 17.0,12.9 17.7,14.6 18.5,16.4 19.3,18.2 20.3,20.0 21.3,21.7 22.4,23.4 23.6,25.1 24.8,26.7 26.1,28.3 27.4,29.8 28.8,31.2 30.3,32.6 31.8,33.8 33.3,35.0 34.9,36.0 36.5,37.0 38.2,37.8 39.8,38.6 41.5,39.2 43.3,39.7 45.0,40.2 46.8,40.5 48.5,40.7 50.3,40.8 52.1,40.8 53.9,40.7 55.6,40.5 57.4,40.2 59.1,39.8 60.8,39.2 62.5,38.6 64.1,37.9 65.8,37.1 67.3,36.2 68.9,35.2 70.4,34.1 71.8,33.0 73.2,31.7 74.6,30.4 75.9,29.0 77.1,27.5 78.2,26.0 79.3,24.4 80.3,22.8 81.3,21.1 82.2,19.3 83.0,17.5 83.7,15.7 84.3,13.8 84.9,11.9 85.3,10.0 85.7,8.0 86.0,6.0 86.3,4.0 86.4,2.0 86.4,-0.0 86.4,-2.0 86.3,-4.0 86.0,-6.0 85.7,-8.0 85.3,-10.0 84.9,-11.9 84.3,-13.8 83.7,-15.7 83.0,-17.5 82.2,-19.3 81.3,-21.1 80.3,-22.8 79.3,-24.4 78.2,-26.0 77.1,-27.5 75.9,-29.0 74.6,-30.4 73.2,-31.7 71.8,-33.0 70.4,-34.1 68.9,-35.2 67.3,-36.2 65.8,-37.1 64.1,-37.9 62.5,-38.6 60.8,-39.2 59.1,-39.8 57.4,-40.2 55.6,-40.5 53.9,-40.7 52.1,-40.8 50.3,-40.8 48.5,-40.7 46.8,-40.5 45.0,-40.2 43.3,-39.7 41.5,-39.2 39.8,-38.6 38.2,-37.8 36.5,-37.0 34.9,-36.0 33.3,-35.0 31.8,-33.8 30.3,-32.6 28.8,-31.2 27.4,-29.8 26.1,-28.3 24.8,-26.7 23.6,-25.1 22.4,-23.4 21.3,-21.7 20.3,-20.0 19.3,-18.2 18.5,-16.4 17.7,-14.6 17.0,-12.9 16.3,-11.1 15.8,-9.4 15.3,-7.8 14.9,-6.1 14.6,-4.6 14.4,-3.0 14.3,-1.5Z"/>
+<path d="M18.5,0.0 18.5,1.2 18.6,2.4 18.8,3.6 19.0,4.8 19.3,6.1 19.7,7.3 20.1,8.6 20.6,9.8 21.1,11.1 21.7,12.3 22.4,13.6 23.1,14.8 23.9,16.1 24.8,17.3 25.7,18.5 26.6,19.6 27.6,20.7 28.6,21.8 29.7,22.8 30.8,23.8 32.0,24.7 33.1,25.6 34.4,26.3 35.6,27.1 36.9,27.7 38.2,28.3 39.5,28.8 40.8,29.2 42.1,29.5 43.5,29.8 44.9,30.0 46.2,30.1 47.6,30.1 48.9,30.1 50.3,30.0 51.6,29.7 53.0,29.5 54.3,29.1 55.6,28.7 56.8,28.2 58.1,27.6 59.3,26.9 60.5,26.2 61.6,25.4 62.7,24.6 63.8,23.7 64.9,22.7 65.8,21.7 66.8,20.6 67.7,19.4 68.5,18.3 69.3,17.0 70.0,15.8 70.7,14.5 71.3,13.1 71.9,11.7 72.3,10.3 72.8,8.9 73.1,7.5 73.4,6.0 73.7,4.5 73.8,3.0 73.9,1.5 74.0,-0.0 73.9,-1.5 73.8,-3.0 73.7,-4.5 73.4,-6.0 73.1,-7.5 72.8,-8.9 72.3,-10.3 71.9,-11.7 71.3,-13.1 70.7,-14.5 70.0,-15.8 69.3,-17.0 68.5,-18.3 67.7,-19.4 66.8,-20.6 65.8,-21.7 64.9,-22.7 63.8,-23.7 62.7,-24.6 61.6,-25.4 60.5,-26.2 59.3,-26.9 58.1,-27.6 56.8,-28.2 55.6,-28.7 54.3,-29.1 53.0,-29.5 51.6,-29.7 50.3,-30.0 48.9,-30.1 47.6,-30.1 46.2,-30.1 44.9,-30.0 43.5,-29.8 42.1,-29.5 40.8,-29.2 39.5,-28.8 38.2,-28.3 36.9,-27.7 35.6,-27.1 34.4,-26.3 33.1,-25.6 32.0,-24.7 30.8,-23.8 29.7,-22.8 28.6,-21.8 27.6,-20.7 26.6,-19.6 25.7,-18.5 24.8,-17.3 23.9,-16.1 23.1,-14.8 22.4,-13.6 21.7,-12.3 21.1,-11.1 20.6,-9.8 20.1,-8.6 19.7,-7.3 19.3,-6.1 19.0,-4.8 18.8,-3.6 18.6,-2.4 18.5,-1.2Z"/>
+<path d="M23.9,0.0 24.0,0.9 24.0,1.7 24.2,2.6 24.3,3.4 24.5,4.3 24.8,5.1 25.1,6.0 25.4,6.8 25.8,7.7 26.2,8.5 26.7,9.3 27.2,10.1 27.7,10.9 28.3,11.7 28.9,12.4 29.5,13.1 30.2,13.9 30.9,14.5 31.6,15.2 32.4,15.8 33.2,16.4 34.0,16.9 34.8,17.4 35.7,17.9 36.6,18.3 37.4,18.6 38.3,19.0 39.3,19.2 40.2,19.5 41.1,19.6 42.0,19.8 43.0,19.8 43.9,19.9 44.8,19.8 45.8,19.8 46.7,19.6 47.6,19.5 48.5,19.2 49.4,19.0 50.3,18.6 51.1,18.3 51.9,17.8 52.8,17.4 53.5,16.9 54.3,16.3 55.0,15.7 55.7,15.1 56.4,14.4 57.1,13.7 57.7,12.9 58.3,12.1 58.8,11.3 59.3,10.5 59.7,9.6 60.2,8.7 60.5,7.8 60.9,6.9 61.2,5.9 61.4,5.0 61.6,4.0 61.8,3.0 61.9,2.0 62.0,1.0 62.0,-0.0 62.0,-1.0 61.9,-2.0 61.8,-3.0 61.6,-4.0 61.4,-5.0 61.2,-5.9 60.9,-6.9 60.5,-7.8 60.2,-8.7 59.7,-9.6 59.3,-10.5 58.8,-11.3 58.3,-12.1 57.7,-12.9 57.1,-13.7 56.4,-14.4 55.7,-15.1 55.0,-15.7 54.3,-16.3 53.5,-16.9 52.8,-17.4 51.9,-17.8 51.1,-18.3 50.3,-18.6 49.4,-19.0 48.5,-19.2 47.6,-19.5 46.7,-19.6 45.8,-19.8 44.8,-19.8 43.9,-19.9 43.0,-19.8 42.0,-19.8 41.1,-19.6 40.2,-19.5 39.3,-19.2 38.3,-19.0 37.4,-18.6 36.6,-18.3 35.7,-17.9 34.8,-17.4 34.0,-16.9 33.2,-16.4 32.4,-15.8 31.6,-15.2 30.9,-14.5 30.2,-13.9 29.5,-13.1 28.9,-12.4 28.3,-11.7 27.7,-10.9 27.2,-10.1 26.7,-9.3 26.2,-8.5 25.8,-7.7 25.4,-6.8 25.1,-6.0 24.8,-5.1 24.5,-4.3 24.3,-3.4 24.2,-2.6 24.0,-1.7 24.0,-0.9Z"/>
+<path d="M30.2,0.0 30.3,0.5 30.3,1.0 30.4,1.5 30.5,2.0 30.6,2.5 30.7,3.0 30.9,3.5 31.1,3.9 31.3,4.4 31.5,4.9 31.8,5.3 32.1,5.8 32.4,6.2 32.7,6.6 33.0,7.0 33.4,7.4 33.8,7.8 34.2,8.1 34.6,8.5 35.0,8.8 35.4,9.1 35.9,9.4 36.4,9.6 36.9,9.9 37.3,10.1 37.8,10.3 38.3,10.4 38.9,10.6 39.4,10.7 39.9,10.8 40.4,10.8 40.9,10.9 41.5,10.9 42.0,10.8 42.5,10.8 43.0,10.7 43.5,10.6 44.1,10.5 44.6,10.3 45.0,10.2 45.5,10.0 46.0,9.7 46.5,9.5 46.9,9.2 47.3,8.9 47.7,8.6 48.1,8.2 48.5,7.8 48.9,7.5 49.2,7.0 49.5,6.6 49.8,6.2 50.1,5.7 50.4,5.3 50.6,4.8 50.8,4.3 51.0,3.8 51.2,3.2 51.3,2.7 51.4,2.2 51.5,1.6 51.6,1.1 51.6,0.5 51.6,-0.0 51.6,-0.5 51.6,-1.1 51.5,-1.6 51.4,-2.2 51.3,-2.7 51.2,-3.2 51.0,-3.8 50.8,-4.3 50.6,-4.8 50.4,-5.3 50.1,-5.7 49.8,-6.2 49.5,-6.6 49.2,-7.0 48.9,-7.5 48.5,-7.8 48.1,-8.2 47.7,-8.6 47.3,-8.9 46.9,-9.2 46.5,-9.5 46.0,-9.7 45.5,-10.0 45.0,-10.2 44.6,-10.3 44.1,-10.5 43.5,-10.6 43.0,-10.7 42.5,-10.8 42.0,-10.8 41.5,-10.9 40.9,-10.9 40.4,-10.8 39.9,-10.8 39.4,-10.7 38.9,-10.6 38.3,-10.4 37.8,-10.3 37.3,-10.1 36.9,-9.9 36.4,-9.6 35.9,-9.4 35.4,-9.1 35.0,-8.8 34.6,-8.5 34.2,-8.1 33.8,-7.8 33.4,-7.4 33.0,-7.0 32.7,-6.6 32.4,-6.2 32.1,-5.8 31.8,-5.3 31.5,-4.9 31.3,-4.4 31.1,-3.9 30.9,-3.5 30.7,-3.0 30.6,-2.5 30.5,-2.0 30.4,-1.5 30.3,-1.0 30.3,-0.5Z"/></g>
+        </defs>
+        <rect width="400" height="400" class="gridfield"/>
+        <rect width="400" height="400" fill="url(#dots)"/>
+        <g fill="none" stroke="#708380" opacity=".68">
+          <circle cx="200" cy="200" r="176" stroke-dasharray="2 6"/>
+          <path d="M200 18v12 M200 370v12 M18 200h12 M370 200h12"/>
+        </g>
+        <g id="rotation">
+          <g transform="translate(200 200) rotate(-40)" fill="none" stroke-width="1.35" stroke-linejoin="round">
+            <path d="M0 -176V176" stroke="#798887" stroke-width=".9" stroke-dasharray="6 6"/>
+            <use href="#contours" class="pos"/>
+            <use href="#contours" transform="rotate(180)" class="neg"/>
+            <circle r="9" class="halo" stroke="#536664" opacity=".5" stroke-width=".75"/>
+            <circle r="4.6" stroke="var(--field)" stroke-width="2" fill="#334e4b"/>
+          </g>
+        </g>
+        <g fill="#41524e" font-size="11" font-family="monospace"><text x="16" y="23">2p</text><text x="368" y="384">ψ</text></g>
+      </svg>
+    </figure>
+    <div class="right">
+      <h1 class="name" aria-label="Junzhuo (Mandy) Lu" tabindex="0"><span>JUNZHUO</span> <span>(MANDY)</span> <span>LU</span></h1>
+      <p class="affiliation"><a href="https://shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Shanghai</a> · Class of 2028<br>Computer Science · Physics minor</p>
+    </div>
+  </header>
+  <section class="grid about" id="about">
+    <div class="left profile"><h2 class="micro">[ About ]</h2>
+    <figure class="portrait">
+      <div class="frame">
+        <img id="portrait" alt="Junzhuo Lu" hidden>
+        <button id="choose" class="micro" type="button" data-editor>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 10V1H10 M22 1H31V10 M31 22V31H22 M1 22V31H10 M10 16H22 M16 10V22"/></svg>
+          <span id="prompt">Add portrait</span>
+        </button>
+      </div>
+      <figcaption><span>Junzhuo Lu</span><span lang="zh-Hans">鲁珺琢</span></figcaption>
+    </figure>
+    </div>
+    <div class="right">
+      <p>Hi! I'm Junzhuo Lu (<span lang="zh-Hans">鲁珺琢</span>), and I go by Mandy. I'm an undergraduate student at <a href="https://shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Shanghai</a>, majoring in Computer Science and minoring in Physics. I'm currently spending my junior year at <a href="https://www.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU</a> in New York.</p>
+      <p>My research interests lie at the intersection of machine learning, numerical methods, and computational physics. I work with <a href="https://sheng-jie-wang.github.io/" target="_blank" rel="noopener noreferrer">Professor Shengjie Wang</a> on accelerating electronic structure calculations through neural networks.</p>
+      <p>I'm particularly interested in how physical structure and mathematical properties can inform the design of learning algorithms, and how these algorithms can make scientific computation more efficient.</p>
+      <p>Previously, I explored personalized music recommendation with <a href="https://shanghai.nyu.edu/academics/faculty/directory/hongyi-wen" target="_blank" rel="noopener noreferrer">Professor Hongyi Wen</a> and worked on a sensor-based surgical simulation demo.</p>
+      <p>Outside of research, I enjoy <a id="go-running" href="#running" target="_blank" rel="noopener">long-distance running</a>, <a id="go-photography" href="#photography" target="_blank" rel="noopener">photography</a>, and <a id="go-reading" href="#reading" target="_blank" rel="noopener">reading</a>.</p>
+      <div class="byline micro"><a href="#cv">View CV ↗</a> <a class="mail" href="mailto:jl16678@nyu.edu">jl16678@nyu.edu</a></div>
+    </div>
+  </section>
+  <section class="work" id="research">
+    <div class="workhead grid"><h2 class="micro left">[ Research ]</h2><p class="right">Electronic structure</p></div>
+    <article class="grid">
+      <div class="num micro">01 / 02</div>
+      <div class="date"><strong>Ongoing</strong><span>QH9 · Molecular dynamics</span><span><a href="https://sheng-jie-wang.github.io/" target="_blank" rel="noopener noreferrer">Prof. Shengjie Wang</a></span></div>
+      <div class="right">
+        <h3>History-dependent Hamiltonian prediction for molecular dynamics</h3>
+        <p>Building on the <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7f755e271717450020fda40f020922dd-Abstract.html" target="_blank" rel="noopener noreferrer">QH9 benchmark</a> and <a href="https://proceedings.mlr.press/v306/kim26an.html" target="_blank" rel="noopener noreferrer">Kim et al.’s work on QHFlow2</a>, I study how to reuse electronic structure information across successive steps of Born–Oppenheimer molecular dynamics. A model given a single geometry has to predict the full Hamiltonian. Along a trajectory, we already have converged solutions for nearby geometries.</p>
+        <p>On QH9’s dynamic trajectories, I compare polynomial extrapolation of past Fock matrices with extrapolation of their density-dependent contributions. I then train an equivariant network to predict the residual and use the corrected matrix to initialize a self-consistent field (SCF) calculation.</p>
+        <details><summary>Evaluation and numerical stability</summary>
+          <p>I compare each initializer at the same SCF convergence tolerance. I track Fock builds and wall-clock time, including neural inference, and check energies and forces against converged DFT. I also test how extrapolation amplifies small errors in the historical matrices as the history length changes.</p></details>
+        <div class="byline micro"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/7f755e271717450020fda40f020922dd-Abstract.html" target="_blank" rel="noopener noreferrer">QH9 · NeurIPS 2023 ↗</a> <a href="https://proceedings.mlr.press/v306/kim26an.html" target="_blank" rel="noopener noreferrer">QHFlow2 · ICML 2026 ↗</a></div>
+      </div>
+    </article>
+    <article class="grid">
+      <div class="num micro">02 / 02</div>
+      <div class="date"><strong>ICLR 2027 · Accepted</strong><span><a href="https://openreview.net/forum?id=0fqzhOkEtI" target="_blank" rel="noopener noreferrer">NYU Shanghai · DURF ↗</a></span><span><a href="https://shanghai.nyu.edu/content/deans-undergraduate-research-fund-durf" target="_blank" rel="noopener noreferrer">Research program ↗</a></span></div>
+      <div class="right">
+        <h3><a href="https://openreview.net/forum?id=0fqzhOkEtI" target="_blank" rel="noopener noreferrer">Machine Learning Force Fields Without Precomputed Labels: Variational Kohn-Sham Training</a></h3>
+        <p>We train a molecular force field directly on the Kohn–Sham energy functional. For each geometry sampled from an empirical force-field trajectory, an equivariant network predicts a matrix in the atomic-orbital basis. Diagonalizing it and occupying the lowest orbitals gives an admissible density. Minimizing the energy of that density removes the need to precompute DFT labels.</p>
+        <p>At inference, we reconstruct the Fock matrix from the predicted density and evaluate analytic nuclear gradients without an SCF loop. On the 1,200 K test set of 3BPA, training on geometries sampled at 300 K gave a force RMSE of 20.8 meV/Å, compared with 62.0 meV/Å for MACE trained on labeled 300 K data. Sampling our unlabeled training geometries at 1,600 K reduced the error to <strong>5.6 meV/Å</strong>.</p>
+        <details><summary>Why reconstruct the Fock matrix?</summary>
+          <p>The variational objective constrains the occupied subspace. Many matrices share that subspace but have different eigenvalues. We rebuild the physical Fock matrix and diagonalize its occupied block to obtain the energy-weighted density needed for the Pulay contribution to the forces.</p>
+        </details>
+        <div class="byline micro"><a href="https://openreview.net/forum?id=0fqzhOkEtI" target="_blank" rel="noopener noreferrer">Paper on OpenReview ↗</a> <a href="https://shanghai.nyu.edu/content/deans-undergraduate-research-fund-durf" target="_blank" rel="noopener noreferrer">About the DURF program ↗</a></div>
+      </div>
+    </article>
+  </section>
+  <section class="work" id="projects">
+    <div class="workhead grid"><h2 class="micro left">[ Projects ]</h2><p class="right">Selected projects</p></div>
+    <article class="grid">
+      <div class="num micro">01 / 03</div>
+      <div class="date"><strong>Ongoing</strong><span>EV route planning</span></div>
+      <div class="right">
+        <h3>Personalized EV routing and charging in Geneva</h3>
+        <p>Two drivers can take the same route and use different amounts of energy. I’m studying how trip history can calibrate a driver’s energy estimates. Our prototype models aerodynamic drag, rolling resistance, elevation changes, stop-and-go traffic, and cabin heating or cooling. Wind and temperature enter the energy calculation directly.</p>
+        <p>We use these estimates as road-segment costs in Dijkstra’s algorithm and evaluate charging stops separately. On Geneva’s road network, a prototype route query took about 0.06 seconds. We’ve tested the four driver-specific coefficients on simulated trips so far. Validation with real driving data is still ahead.</p>
+        <details><summary>Winter route scenario</summary><p>For a trip from Palexpo to Verbier, we examine how the bise, a cold northeasterly wind, changes energy use along differently oriented roads. We compare candidate routes with RouteE Compass offline and use vehicle parameters from FASTSim.</p></details>
+      </div>
+    </article>
+    <article class="grid">
+      <div class="num micro">02 / 03</div>
+      <div class="date">Feb – Apr 2025<span><a href="https://shanghai.nyu.edu/page/global-awards-programs#:~:text=First-Year%20Fellowship%20Circle" target="_blank" rel="noopener noreferrer">First-Year Fellowship Circle</a></span></div>
+      <div class="right">
+        <h3>Music recommendation through skip patterns</h3>
+        <p>What can a skipped song tell us about a listener? I analyzed when listeners skipped songs in fixed playlists to identify patterns that could help personalize recommendations. I used clustering to compare listening behavior across users.</p>
+        <span class="credit micro">Mentor · <a href="https://shanghai.nyu.edu/academics/faculty/directory/hongyi-wen" target="_blank" rel="noopener noreferrer">Prof. Hongyi Wen</a></span>
+      </div>
+    </article>
+    <article class="grid">
+      <div class="num micro">03 / 03</div>
+      <div class="date">Nov 2024 – Apr 2025<span><a href="https://cs.shanghai.nyu.edu/news/empowering-education-ai-nyu-shanghais-digital-innovation-challenge-concludes-successfully" target="_blank" rel="noopener noreferrer">Digital Innovation Challenge</a></span></div>
+      <div class="right">
+        <h3>Surgical simulation demo</h3>
+        <p>I helped build a sensor-based surgical simulation demo using Arduino to collect and process sensor data. I also proposed a library of reference procedures to illustrate how a simulator could compare a practice attempt with a recorded example.</p>
+        <span class="credit micro">Finalist · <a href="https://cs.shanghai.nyu.edu/news/empowering-education-ai-nyu-shanghais-digital-innovation-challenge-concludes-successfully" target="_blank" rel="noopener noreferrer">NYU Shanghai Digital Innovation Challenge</a></span>
+      </div>
+    </article>
+  </section>
+  <section class="grid" id="contact">
+    <h2 class="micro left">[ Contact ]</h2>
+    <div class="right contacts">
+      <a class="mail" id="emailLink" href="mailto:jl16678@nyu.edu">jl16678@nyu.edu</a>
+      <div class="big"><a href="https://github.com/Junzhuo-Lu" target="_blank" rel="noopener noreferrer">GITHUB ↗</a> <a href="https://www.linkedin.com/in/junzhuo-lu-aa278832b/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a> <a href="#cv">CV ↗</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><span>© Junzhuo Lu</span><a href="#top">Back to top ↑</a></footer>
+<div class="editbar" data-editor>
+  <button type="button" id="edit">Edit profile &amp; links</button>
+  <span id="status" role="status">Local draft · Changes stay in this tab until export.</span>
+  <button type="button" id="export" class="primary">Export index.html ↓</button>
+</div>
+<dialog data-editor id="editor" aria-labelledby="editTitle">
+  <header><h2 id="editTitle">Profile &amp; links</h2><button id="close" aria-label="Cancel">×</button></header>
+  <p>Choose a JPG, PNG or WebP photo. Your edits stay on this device.</p>
+  <input type="file" id="picker" accept="image/jpeg,image/png,image/webp" hidden>
+  <div class="actions"><button id="upload">Choose photo</button><button id="clear" hidden>Remove photo</button></div>
+  <p id="notice" role="alert"></p>
+  <div id="sliders" hidden>
+    <canvas width="960" height="1200" aria-label="Portrait crop preview"></canvas>
+    <label>Zoom <input type="range" id="zoom" min="1" max="3" step=".01" value="1"></label>
+    <label>Horizontal <input type="range" id="x" min="0" max="100" value="50"></label>
+    <label>Vertical <input type="range" id="y" min="0" max="100" value="50"></label>
+    <label>Black and white <input id="mono" type="checkbox" checked></label>
+  </div>
+  <details class="interestForm"><summary>Personal links</summary>
+  <label>Running <input id="url-running" type="url" placeholder="https://"></label>
+  <label>Photography <input id="url-photography" type="url" placeholder="https://"></label>
+  <label>Reading <input id="url-reading" type="url" placeholder="https://"></label>
+  </details>
+  <label>Public email <input type="email" id="email" placeholder="Optional" autocomplete="off"></label>
+  <p>Leave a link blank to use its built-in page. Export the site to save your changes.</p>
+  <div class="actions"><button id="cancel">Cancel</button><button class="primary" id="apply">Apply changes</button></div>
+</dialog>
+<canvas id="weather" hidden aria-hidden="true"></canvas>
+<script>
+(()=>{
+  const sheet=document.documentElement, menu=document.getElementById('motion'),theme=document.getElementById('theme');
+  const field=document.getElementById('weather'),ctx=field.getContext('2d');
+  const less=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const names=['Spring','Summer','Autumn','Winter'];
+  let w,h,margin,list,frame,prev=null,elapsed=0,s=0,phase=0,mode='auto';
+  const rand=(a,b)=>a+(b-a)*Math.random();
+  const startSeason=()=>Math.floor(((new Date().getMonth()+10)%12)/3);
+  function resize(){
+    w=window.innerWidth; h=window.innerHeight;
+    const ratio=Math.min(2,window.devicePixelRatio||1);
+    field.width=Math.round(w*ratio); field.height=Math.round(h*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    margin=Math.max(16,Math.min(150,document.querySelector('nav').getBoundingClientRect().left-4));
+    list=Array.from({length:w<650?14:30},(_,i)=>({
+      side:i%2,offset:rand(0,1),u:rand(.16,.84),v:rand(.55,1.27),
+      twist:rand(0,6.28),size:rand(.45,1.05),alpha:rand(.35,.84)
+    }));
+  }
+  function setSeason(index){
+    s=index; phase=0; sheet.dataset.season=names[s].toLowerCase();
+
+  }
+  function snow(){
+    ctx.strokeStyle='#708488';ctx.lineWidth=1.05;
+    for(let j=0;j<6;j++){
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-8);
+      ctx.moveTo(-2.4,-5.7);ctx.lineTo(0,-3.7);ctx.lineTo(2.4,-5.7);ctx.stroke();ctx.rotate(Math.PI/3);
+    }
+  }
+  function blossom(full){
+    ctx.fillStyle='#bd9088';ctx.strokeStyle='#ad7e76';ctx.lineWidth=.45;
+    for(let j=0;j<(full?5:1);j++){
+      ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-8,-7,-4,-13,0,-10);
+      ctx.bezierCurveTo(4,-13,8,-7,0,0);ctx.fill();ctx.stroke();ctx.rotate(2*Math.PI/5);
+    }
+    if(full){ctx.beginPath();ctx.arc(0,0,1.8,0,Math.PI*2);ctx.fillStyle='#b19159';ctx.fill()}
+  }
+  function leaf(){
+    ctx.fillStyle='#ad8258';ctx.beginPath();ctx.moveTo(-9,5);ctx.bezierCurveTo(-7,-5,0,-6,10,-6);
+    ctx.bezierCurveTo(6,3,1,8,-9,5);ctx.fill();ctx.strokeStyle='#79593b';ctx.lineWidth=.85;
+    ctx.beginPath();ctx.moveTo(-12,7);ctx.quadraticCurveTo(-3,2,7,-4);ctx.stroke();
+  }
+  function wind(){
+    ctx.lineWidth=1.1;ctx.strokeStyle='#668175';
+    ctx.beginPath();ctx.moveTo(-30,3);ctx.bezierCurveTo(-17,3,-7,-6,4,-4);
+    ctx.bezierCurveTo(19,-1,18,-14,11,-11);ctx.quadraticCurveTo(8,-10,9,-8);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-18,5);ctx.bezierCurveTo(0,-3,11,9,25,-1);ctx.stroke();
+  }
+  function paint(t,fade){
+    ctx.clearRect(0,0,w,h);
+    list.forEach((p,i)=>{
+      const a=t*p.v+p.twist, breeze=s===1;
+      const k=(p.offset+t*p.v*(breeze?.10:.044))%1;
+      let x=breeze?margin*k:margin*p.u+Math.min(16,margin*.14)*Math.sin(a)+3*Math.cos(a*1.8);
+      if(p.side)x=breeze?w-margin+x:w-x;
+      const y=breeze?p.u*h+Math.sin(a*.8)*12:(h+48)*k-24;
+      const r=p.size*Math.min(1,margin/(breeze?55:24));
+      ctx.save();ctx.translate(x,y);
+      ctx.globalAlpha=fade*p.alpha*Math.min(1,k*9,(1-k)*9);
+      ctx.rotate(breeze?Math.sin(a)*.16:a*(s===3?.46:.84)+.55*Math.sin(a*1.4));
+      ctx.scale(r,(s===0||s===2)?r*(.7+.3*Math.sin(1.75*a)):r);
+      if(s===0)blossom(i%4===0);
+      else if(s===1)wind();
+      else if(s===2)leaf();
+      else if(i%3===0){ctx.fillStyle='#789093';ctx.beginPath();ctx.arc(0,0,2.1,0,Math.PI*2);ctx.fill()}
+      else snow();
+      ctx.restore();
+    });
+  }
+  function loop(now){
+    if(document.hidden||mode==='off')return;
+    frame=requestAnimationFrame(loop);
+    if(prev!==null && now-prev<32)return;
+    const dt=prev===null?0:Math.min(.1,(now-prev)/1000);prev=now;
+    elapsed+=dt;phase+=dt;
+    if(mode==='auto'&&phase>=24)setSeason((s+1)%4);
+    paint(elapsed,mode==='auto'?Math.max(0,Math.min(1,phase/1.2,(24-phase)/1.2)):1);
+  }
+  function resume(){
+    cancelAnimationFrame(frame);prev=null;
+    if(mode!=='off'&&!document.hidden)frame=requestAnimationFrame(loop);
+  }
+  function motion(enabled){
+    mode=enabled?'auto':'off';
+    menu.setAttribute('aria-pressed',String(enabled));
+    menu.querySelector('span').textContent=enabled?'On':'Off';
+    sheet.dataset.motion=enabled?'on':'off';
+    field.hidden=!enabled;
+    if(enabled){setSeason(startSeason());phase=1.2;paint(elapsed,1)}
+    else{sheet.dataset.season='still';ctx.clearRect(0,0,w,h)}
+    resume();
+  }
+  function color(dark){
+    sheet.dataset.theme=dark?'dark':'light';
+    theme.setAttribute('aria-pressed',String(dark));
+    theme.querySelector('span').textContent=dark?'Dark':'Light';
+  }
+  const readPref=k=>{try{return localStorage.getItem('junzhuo.'+k)}catch{return null}};
+  const savePref=(k,v)=>{try{localStorage.setItem('junzhuo.'+k,v)}catch{}};
+  theme.onclick=()=>{color(sheet.dataset.theme!=='dark');savePref('theme',sheet.dataset.theme)};
+  menu.onclick=()=>{motion(mode==='off');savePref('motion',sheet.dataset.motion)};
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',resume);
+  if(less.addEventListener)less.addEventListener('change',e=>motion(!e.matches&&readPref('motion')!=='off'));
+  resize();color(readPref('theme')==='dark');
+  motion(!less.matches&&readPref('motion')!=='off');
+  menu.parentElement.hidden=false;
+})();
+(()=>{
+  const get=id=>document.getElementById(id);
+  const pages={'#cv':'CV','#running':'Running','#photography':'Photography','#reading':'Reading notes'};
+  function show(){
+    document.title=(pages[location.hash]?pages[location.hash]+' · ':'')+'Junzhuo (Mandy) Lu — NYU Shanghai';
+    if(pages[location.hash])window.scrollTo({top:0,behavior:'instant'});
+  }
+  window.addEventListener('hashchange',show);show();
+  get('printcv').hidden=false;get('printcv').onclick=()=>window.print();
+  const clock=sec=>{
+    const t=Math.round(sec),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+    const pad=v=>String(v).padStart(2,'0');
+    return (h?h+':'+pad(m):m)+':'+pad(s)
+  };
+  function pace(){
+    const t=Number(get('pace').value);
+    get('paceLabel').textContent=clock(t)+' / km';
+    get('pace').setAttribute('aria-valuetext',clock(t)+' per kilometre');
+    for(const [id,dist,label] of [['five',5,'5 km'],['ten',10,'10 km'],['half',21.0975,'Half marathon']])
+      get(id).textContent=label+' · '+clock(t*dist);
+  }
+  function aperture(){
+    const n=Number(get('stop').value),f=['1.4','2','2.8','4','5.6','8','11','16'][n];
+    get('iris').setAttribute('r',85/Math.sqrt(2**n));
+    get('stop').setAttribute('aria-valuetext','f/'+f);
+    get('fnum').textContent='f/'+f+' · '+(n?'1/'+(2**n)+' of the light at f/1.4':'Reference aperture');
+  }
+  get('pace').oninput=pace;get('stop').oninput=aperture;pace();aperture();
+})();
+
+</script>
+<script data-editor>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = document.querySelector('dialog canvas'), ctx = canvas.getContext('2d');
+const dialog = $('editor'), picker = $('picker'), photo = $('portrait');
+if(!dialog.close) dialog.close=()=>{dialog.removeAttribute('open');if(dialog.onclose)dialog.onclose()};
+let saved = {image:null,zoom:1,x:50,y:50,mono:true,email:'jl16678@nyu.edu'};
+let current, serial = 0;
+function crop(w,h,zoom,x,y) {
+  const scale = Math.max(960/w,1200/h)*zoom;
+  const cw = Math.min(w,960/scale), ch = Math.min(h,1200/scale);
+  return [(w-cw)*x/100,(h-ch)*y/100,cw,ch];
+}
+function render() {
+  if (!current) return;
+  const area = crop(current.naturalWidth,current.naturalHeight,+$('zoom').value,+$('x').value,+$('y').value);
+  ctx.fillStyle='#eee';
+  ctx.fillRect(0,0,960,1200);
+  ctx.drawImage(current,...area,0,0,960,1200);
+  canvas.style.filter = $('mono').checked ? 'grayscale(1)' : 'none';
+}
+function setImage(image,settings) {
+  current=image;
+  $('sliders').hidden=$('clear').hidden=!image;
+  for (const key of ['zoom','x','y']) $(key).value=settings[key];
+  $('mono').checked=settings.mono;
+  render();
+}
+function openEditor(){
+  serial++;
+  $('apply').disabled=false;
+  $('notice').textContent='';
+  $('email').value=saved.email;
+  for(const key of ['running','photography','reading']){
+    const link=$('go-'+key).getAttribute('href');
+    $('url-'+key).value=link.startsWith('#')?'':link;
+  }
+  setImage(saved.image,saved);
+  if(typeof dialog.showModal==='function') dialog.showModal();
+  else {dialog.setAttribute('open','');dialog.scrollIntoView();}
+}
+$('choose').onclick=$('edit').onclick=openEditor;
+$('cancel').onclick=$('close').onclick=()=>dialog.close();
+dialog.onclose=()=>{serial++; current=null; picker.value='';};
+$('upload').onclick=()=>picker.click();
+$('clear').onclick=()=>{
+  serial++; setImage(null,saved);
+  $('apply').disabled=false;
+  $('notice').textContent='';
+};
+picker.onchange=async()=>{
+  const file=picker.files[0];
+  if(!file)return;
+  picker.value='';
+  const id=++serial;
+  $('notice').textContent='';
+  $('apply').disabled=true;
+  const url=URL.createObjectURL(file);
+  try{
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error();
+    const img=new Image();
+    img.src=url;
+    if(img.decode)await img.decode();
+    else if(!img.naturalWidth)await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+    if(id===serial)setImage(img,{zoom:1,x:50,y:50,mono:$('mono').checked});
+  }catch{
+    if(id===serial)$('notice').textContent='Could not open this image. Try a JPG, PNG or WebP file.';
+  }finally{
+    URL.revokeObjectURL(url);
+    if(id===serial)$('apply').disabled=false;
+  }
+};
+for(const key of ['zoom','x','y','mono'])$(key).oninput=render;
+$('apply').onclick=()=>{
+  const email=$('email').value.trim();
+  if(!$('email').reportValidity())return;
+  const changes=[];
+  for(const key of ['running','photography','reading']){
+    const input=$('url-'+key),val=input.value.trim();
+    if(val){
+      try{const u=new URL(val);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error()}
+      catch{document.querySelector('.interestForm').open=true;$('notice').textContent='Use a full web address beginning with https://.';input.focus();return}
+    }
+    changes.push([key,val]);
+  }
+  for(const [key,val] of changes)$('go-'+key).setAttribute('href',val||'#'+key);
+  saved={image:current,zoom:+$('zoom').value,x:+$('x').value,y:+$('y').value,mono:$('mono').checked,email};
+  if(current){
+    render();
+    photo.src=canvas.toDataURL('image/jpeg',.92);
+    photo.style.filter=saved.mono?'grayscale(1)':'none';
+  }else photo.removeAttribute('src');
+  photo.hidden=!current;
+  $('choose').classList.toggle('filled',!!current);
+  $('prompt').textContent=current?'Edit portrait':'Add portrait';
+  $('pdfcv').hidden=email!=='jl16678@nyu.edu';
+  document.querySelectorAll('.mail').forEach(el=>{
+    el.hidden=!email;
+    el.textContent=email;
+    if(email)el.href='mailto:'+encodeURIComponent(email).replace('%40','@');
+    else el.removeAttribute('href');
+  });
+  $('status').textContent='Changes applied. Export to save your page.';
+  dialog.close();
+};
+function publicPage(){
+  const root=document.documentElement.cloneNode(true);
+  root.querySelectorAll('[data-editor]').forEach(el=>el.remove());
+  if(photo.hidden)root.querySelector('.portrait').remove();
+  root.querySelectorAll('.mail[hidden]').forEach(el=>el.remove());
+  if($('pdfcv').hidden)root.querySelector('#pdfcv').remove();
+  const field=root.querySelector('#weather');
+  if(field){field.removeAttribute('width');field.removeAttribute('height');field.hidden=true}
+  root.querySelectorAll('details').forEach(el=>el.removeAttribute('open'));
+  root.removeAttribute('data-season');root.removeAttribute('data-motion');root.removeAttribute('data-theme');
+  root.querySelector('title').textContent='Junzhuo (Mandy) Lu — NYU Shanghai';
+  return '<!doctype html>\n'+root.outerHTML;
+}
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([publicPage()],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url; a.download='index.html'; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('status').textContent='Export requested. Check your browser’s downloads.';
+};
+</script>
+</body>
+</html>
